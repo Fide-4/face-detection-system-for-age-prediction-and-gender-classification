@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Age & Gender Detection{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-bar">
+        <div class="brand">
+            <a href="{{ url_for('index') }}">Age & Gender Detection</a>
+        </div>
+        <div class="nav-actions">
+            {% if session.logged_in %}
+                <span>Signed in as <strong>{{ session.username }}</strong></span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>&copy; 2026 Age & Gender Detection System</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Age & Gender Detection Dashboard{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <header>
+            <h1>Age & Gender Detection System</h1>
+            <p>Real-time detection powered by OpenCV & Deep Learning</p>
+        </header>
+
+        <main>
+            <!-- Video Feed Section -->
+            <section class="video-section">
+                <div class="video-container">
+                    <img id="videoFeed" src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+                </div>
+                <div class="controls">
+                    <button id="recordBtn" class="btn btn-primary">Start Recording</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop Recording</button>
+                </div>
+                <div id="status" class="status-message"></div>
+            </section>
+
+            <!-- Detections History Section -->
+            <section class="detections-section">
+                <h2>Detection History</h2>
+                <div class="search-filter">
+                    <input type="text" id="searchInput" placeholder="Search detections...">
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="table-container">
+                    <table id="detectionsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Gender</th>
+                                <th>Age</th>
+                                <th>Confidence</th>
+                                <th>Video</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detectionsBody">
+                            <tr><td colspan="6" class="loading">Loading detections...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <section class="summary-section">
+                    <h2>Video Capture Breach Summary</h2>
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <span class="summary-label">Total Videos Captured</span>
+                            <strong id="totalVideos">0</strong>
+                            <small>Current recorded files</small>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Total Breach Events</span>
+                            <strong id="totalDetections">0</strong>
+                            <small>All valid detections</small>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Male Breaches</span>
+                            <strong id="maleCount">0</strong>
+                            <small id="malePercent">0%</small>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Female Breaches</span>
+                            <strong id="femaleCount">0</strong>
+                            <small id="femalePercent">0%</small>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-label">Unknown Gender Breaches</span>
+                            <strong id="unknownCount">0</strong>
+                            <small id="unknownPercent">0%</small>
+                        </div>
+                    </div>
+                    <div id="summaryMessage" class="summary-message">Percentages reflect the gender distribution of valid captured breach events.</div>
+                </section>
+            </section>
+        </main>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

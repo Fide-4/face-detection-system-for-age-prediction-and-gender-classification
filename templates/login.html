@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Age & Gender Detection{% endblock %}
+
+{% block content %}
+<div class="container login-container">
+    <div class="login-card">
+        <h1>Secure Login</h1>
+        <p class="subtitle">Enter your credentials to access the detection dashboard.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('login') }}">
+            <label for="username">USERNAME</label>
+            <input type="text" id="username" name="username" placeholder="admin" required>
+
+            <label for="password">PASSWORD</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <!-- <p class="login-note">Default credentials: <strong>admin / 12345</strong></p> -->
+    </div>
+</div>
+{% endblock %}
